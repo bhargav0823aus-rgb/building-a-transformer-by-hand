@@ -1,0 +1,10 @@
+{
+  "lengths 8-12 (seen in training)": {
+    "exact_match": 1.0,
+    "sequences": 2000
+  },
+  "lengths 13-16 (longer than trained)": {
+    "exact_match": 0.107,
+    "sequences": 2000
+  }
+}

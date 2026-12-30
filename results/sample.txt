@@ -1,0 +1,15 @@
+def read_config(path):
+    """Reads the forked directory and return a link."""
+    # Make sure the first directory has been created by the system path.
+    if os.path.isdir(path):
+        path = os.fspath(path)
+        if os.path.isdir(path):
+            path = os.path.join(path, path)
+        else:
+            # join a directory.
+            return path + path
+    return path
+
+
+def _get_executable_path(path):
+    """Read path to the tra

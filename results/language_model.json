@@ -1,0 +1,149 @@
+{
+  "test": {
+    "1-gram": {
+      "nats_per_token": 6.3852,
+      "perplexity": 592.98,
+      "bits_per_byte": 3.097
+    },
+    "2-gram": {
+      "nats_per_token": 4.4388,
+      "perplexity": 84.67,
+      "bits_per_byte": 2.153
+    },
+    "3-gram": {
+      "nats_per_token": 4.0477,
+      "perplexity": 57.27,
+      "bits_per_byte": 1.964
+    },
+    "5-gram": {
+      "nats_per_token": 4.1895,
+      "perplexity": 65.99,
+      "bits_per_byte": 2.032
+    },
+    "transformer": {
+      "nats_per_token": 2.6757,
+      "perplexity": 14.52,
+      "bits_per_byte": 1.298
+    }
+  },
+  "parameters": 11433984,
+  "tokens": {
+    "train": 2312086,
+    "val": 158319,
+    "test": 288820
+  },
+  "train_seconds": 788,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "python": "3.14.3",
+  "torch": "2.11.0+cu128",
+  "args": {
+    "steps": 2500,
+    "batch": 48,
+    "context": 256,
+    "vocab": 2048,
+    "lr": 0.0006,
+    "seed": 0
+  },
+  "history": [
+    {
+      "step": 125,
+      "train": 4.5079,
+      "val": 4.4191
+    },
+    {
+      "step": 250,
+      "train": 3.6288,
+      "val": 3.6853
+    },
+    {
+      "step": 375,
+      "train": 3.2387,
+      "val": 3.384
+    },
+    {
+      "step": 500,
+      "train": 2.9077,
+      "val": 3.1521
+    },
+    {
+      "step": 625,
+      "train": 2.67,
+      "val": 2.9932
+    },
+    {
+      "step": 750,
+      "train": 2.4901,
+      "val": 2.8313
+    },
+    {
+      "step": 875,
+      "train": 2.3032,
+      "val": 2.7196
+    },
+    {
+      "step": 1000,
+      "train": 2.3179,
+      "val": 2.6376
+    },
+    {
+      "step": 1125,
+      "train": 2.1406,
+      "val": 2.567
+    },
+    {
+      "step": 1250,
+      "train": 2.1218,
+      "val": 2.5273
+    },
+    {
+      "step": 1375,
+      "train": 1.934,
+      "val": 2.5105
+    },
+    {
+      "step": 1500,
+      "train": 2.0027,
+      "val": 2.4843
+    },
+    {
+      "step": 1625,
+      "train": 1.9369,
+      "val": 2.4653
+    },
+    {
+      "step": 1750,
+      "train": 1.8416,
+      "val": 2.4517
+    },
+    {
+      "step": 1875,
+      "train": 1.6921,
+      "val": 2.4365
+    },
+    {
+      "step": 2000,
+      "train": 1.5779,
+      "val": 2.4364
+    },
+    {
+      "step": 2125,
+      "train": 1.7797,
+      "val": 2.4302
+    },
+    {
+      "step": 2250,
+      "train": 1.7592,
+      "val": 2.4229
+    },
+    {
+      "step": 2375,
+      "train": 1.6645,
+      "val": 2.4277
+    },
+    {
+      "step": 2500,
+      "train": 1.7975,
+      "val": 2.4256
+    }
+  ]
+}
