@@ -1,4 +1,4 @@
-# Transformer from Scratch
+# Building a Transformer by Hand
 
 A Transformer built in Python from basic tensor operations, without `nn.Transformer` or `nn.MultiheadAttention`.
 
