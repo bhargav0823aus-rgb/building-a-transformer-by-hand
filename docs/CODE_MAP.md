@@ -73,13 +73,13 @@ Two complete models.
 | [`class GPT`](../src/handmade/model.py#L15) | A decoder-only model that writes text | The design behind today's chat models | `main` in plots.py, `main` in train.py |
 | [`.__init__()`](../src/handmade/model.py#L16) | Creates the embedding table, a stack of blocks and the output layer | The output layer reuses the embedding table, which saves numbers and often helps | runs when you create one |
 | [`.forward()`](../src/handmade/model.py#L28) | Gives a score to every possible next token | Used for training and for writing | runs when you call the object, as in `x(...)` |
-| [`.new_cache()`](../src/handmade/model.py#L34) | Makes an empty cache for each block | Lets writing skip work that is already done | any code that has one |
-| [`.n_params()`](../src/handmade/model.py#L37) | Counts the numbers the model learns | Reported in the README | any code that has one |
+| [`.new_cache()`](../src/handmade/model.py#L34) | Makes an empty cache for each block | Lets writing skip work that is already done | `generate` in sample.py |
+| [`.n_params()`](../src/handmade/model.py#L37) | Counts the numbers the model learns | Reported in the README | `main` in train.py |
 | [`class Seq2Seq`](../src/handmade/model.py#L41) | An encoder-decoder, as in the original paper | Reads one sequence and writes another | `main` in train_reverse.py |
 | [`.__init__()`](../src/handmade/model.py#L42) | Creates the encoder, the decoder and the position table | Both sides share one embedding table | runs when you create one |
 | [`._embed()`](../src/handmade/model.py#L53) | Looks up the tokens and adds a pattern for their positions | Without it, the model could not tell "dog bites man" from "man bites dog" | `.encode()`, `.decode()` |
-| [`.encode()`](../src/handmade/model.py#L56) | Reads the whole input, with every token looking at all the others | The input is complete, so there is no need to hide what comes later | `.forward()` |
-| [`.decode()`](../src/handmade/model.py#L63) | Writes the output, looking at what was read | Each token sees only earlier ones | `.forward()` |
+| [`.encode()`](../src/handmade/model.py#L56) | Reads the whole input, with every token looking at all the others | The input is complete, so there is no need to hide what comes later | `.forward()`, `exact_match` in train_reverse.py |
+| [`.decode()`](../src/handmade/model.py#L63) | Writes the output, looking at what was read | Each token sees only earlier ones | `.forward()`, `exact_match` in train_reverse.py |
 | [`.forward()`](../src/handmade/model.py#L69) | Reads the input, then scores every token of the output | Training uses this one call, with the right output already known | runs when you call the object, as in `x(...)` |
 
 ## tokenizer.py
@@ -91,12 +91,12 @@ Splits text into pieces with byte-pair encoding.
 | [`class BPETokenizer`](../src/handmade/tokenizer.py#L10) | Holds the learned merges and the vocabulary | Works on bytes, so any text can be encoded | `main` in plots.py, `main` in train.py |
 | [`.__init__()`](../src/handmade/tokenizer.py#L11) | Builds the vocabulary from a list of merges | The merges are all that needs saving | runs when you create one |
 | [`.__len__()`](../src/handmade/tokenizer.py#L19) | Says how many tokens there are | The model needs to know this | runs for `len(x)` |
-| [`.train()`](../src/handmade/tokenizer.py#L23) | Joins the most common pair again and again | Learns useful pieces from the training text | any code that has one |
+| [`.train()`](../src/handmade/tokenizer.py#L23) | Joins the most common pair again and again | Learns useful pieces from the training text | `main` in train.py |
 | [`._encode_piece()`](../src/handmade/tokenizer.py#L52) | Splits one word and remembers the result | Common words are only worked out once | `.encode()` |
-| [`.encode()`](../src/handmade/tokenizer.py#L63) | Turns text into token numbers | The way into the model | any code that has one |
-| [`.decode()`](../src/handmade/tokenizer.py#L66) | Turns token numbers back into readable text | The model answers in numbers, and people need words | any code that has one |
-| [`.save()`](../src/handmade/tokenizer.py#L69) | Writes the merges to a file | So that training is only needed once | any code that has one |
-| [`.load()`](../src/handmade/tokenizer.py#L74) | Reads the saved merges and rebuilds the tokenizer | Gives exactly the same splits every time, with no new training | any code that has one |
+| [`.encode()`](../src/handmade/tokenizer.py#L63) | Turns text into token numbers | The way into the model | `main` in plots.py, `main` in train.py |
+| [`.decode()`](../src/handmade/tokenizer.py#L66) | Turns token numbers back into readable text | The model answers in numbers, and people need words | `main` in plots.py, `main` in train.py |
+| [`.save()`](../src/handmade/tokenizer.py#L69) | Writes the merges to a file | So that training is only needed once | `main` in train.py |
+| [`.load()`](../src/handmade/tokenizer.py#L74) | Reads the saved merges and rebuilds the tokenizer | Gives exactly the same splits every time, with no new training | `main` in plots.py |
 | [`_merge()`](../src/handmade/tokenizer.py#L79) | Joins one pair wherever it appears | Used for training and for encoding | `BPETokenizer._encode_piece`, `BPETokenizer.train` |
 
 ## data.py
@@ -115,9 +115,9 @@ The baseline that the transformer has to beat.
 |---|---|---|---|
 | [`class NGram`](../src/handmade/ngram.py#L10) | Predicts the next token by counting | Shows how far simple counting gets you | `main` in train.py |
 | [`.__init__()`](../src/handmade/ngram.py#L11) | Creates empty count tables for each length | One table per context length | runs when you create one |
-| [`.fit()`](../src/handmade/ngram.py#L15) | Counts what follows each context | One pass over the training text | any code that has one |
+| [`.fit()`](../src/handmade/ngram.py#L15) | Counts what follows each context | One pass over the training text | `main` in train.py |
 | [`.prob()`](../src/handmade/ngram.py#L23) | Blends the counts of long and short contexts | Never gives a chance of exactly zero | `.loss()` |
-| [`.loss()`](../src/handmade/ngram.py#L34) | Averages the surprise over a text | Can be compared directly with the transformer | any code that has one |
+| [`.loss()`](../src/handmade/ngram.py#L34) | Averages the surprise over a text | Can be compared directly with the transformer | `main` in train.py |
 
 ## sample.py
 
