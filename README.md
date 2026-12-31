@@ -72,6 +72,12 @@ Each row is a token, and darker squares are the earlier tokens it draws on. The 
 4. [tokenizer.py](src/handmade/tokenizer.py): byte-pair encoding
 5. [sample.py](src/handmade/sample.py): temperature, top-k, top-p and the cache
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 66 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
