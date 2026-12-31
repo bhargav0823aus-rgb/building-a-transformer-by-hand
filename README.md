@@ -2,6 +2,12 @@
 
 A transformer built from basic tensor operations, to understand how each piece works. PyTorch provides tensors, automatic gradients and the optimiser. Everything else is written here: attention, layer norm, position encodings, the tokeniser, text sampling and the training loop. There is no `nn.Linear`, `nn.MultiheadAttention` or `nn.Transformer`.
 
+## How it works
+
+<img src="images/how-it-works.png" alt="From text to the next piece, through six blocks" width="620">
+
+The model reads the text so far and scores every possible next piece. One is chosen, added to the text, and the whole thing starts again. The **shortcuts** let information pass straight through, so each block only has to add something useful.
+
 ## Results
 
 ### A small language model that writes Python
