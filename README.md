@@ -1,4 +1,4 @@
-# Building a Transformer by Hand
+# Transformer From Scratch
 
 A transformer built from basic tensor operations, to understand how each piece works. PyTorch provides tensors, automatic gradients and the optimiser. Everything else is written here: attention, layer norm, position encodings, the tokeniser, text sampling and the training loop. There is no `nn.Linear`, `nn.MultiheadAttention` or `nn.Transformer`.
 

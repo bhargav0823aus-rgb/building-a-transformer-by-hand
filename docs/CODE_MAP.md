@@ -1,4 +1,4 @@
-# Code map: Building a Transformer by Hand
+# Code map: Transformer From Scratch
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
