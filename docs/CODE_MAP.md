@@ -39,13 +39,13 @@ The building blocks of a transformer.
 |---|---|---|---|
 | [`class Linear`](../src/handmade/layers.py#L8) | Multiplies by a table and adds a shift | The basic layer of every network | `FeedForward.__init__`, `MultiHeadAttention.__init__`, `Seq2Seq.__init__` in model.py |
 | [`.__init__()`](../src/handmade/layers.py#L9) | Fills the table with small random numbers | Learning needs a starting point | runs when you create one |
-| [`.forward()`](../src/handmade/layers.py#L14) | Runs the layer | Called whenever the layer is used | runs when you call the object, as in `x(...)` |
+| [`.forward()`](../src/handmade/layers.py#L14) | Multiplies the input by the table and adds the shift | Attention, the feed-forward part and the output layer all rely on this step | runs when you call the object, as in `x(...)` |
 | [`class Embedding`](../src/handmade/layers.py#L19) | A table with one row of numbers per token | Turns token numbers into something a network can work with | `GPT.__init__` in model.py, `Seq2Seq.__init__` in model.py |
 | [`.__init__()`](../src/handmade/layers.py#L20) | Fills the table with small random numbers | The rows become meaningful through training | runs when you create one |
 | [`.forward()`](../src/handmade/layers.py#L24) | Looks up the rows for some tokens | The first step of every model | runs when you call the object, as in `x(...)` |
 | [`class LayerNorm`](../src/handmade/layers.py#L28) | Gives each token's numbers an average of 0 and a spread of 1 | Keeps the numbers steady in a deep network | `Block.__init__`, `GPT.__init__` in model.py, `Seq2Seq.__init__` in model.py |
 | [`.__init__()`](../src/handmade/layers.py#L29) | Creates a learnable scale and shift | The model can undo the effect where that helps | runs when you create one |
-| [`.forward()`](../src/handmade/layers.py#L35) | Runs the normalisation | Used before attention and before the feed-forward part | runs when you call the object, as in `x(...)` |
+| [`.forward()`](../src/handmade/layers.py#L35) | Centres each token's numbers, evens out their spread, then rescales them | Runs before attention and before the feed-forward part, so neither sees extreme numbers | runs when you call the object, as in `x(...)` |
 | [`class Dropout`](../src/handmade/layers.py#L41) | Switches off random numbers while learning | Stops the model from relying on any single one | `FeedForward.__init__`, `GPT.__init__` in model.py, `MultiHeadAttention.__init__` |
 | [`.__init__()`](../src/handmade/layers.py#L42) | Sets the share to switch off | 0 turns it off completely | runs when you create one |
 | [`.forward()`](../src/handmade/layers.py#L46) | Applies it, but only while learning | Predictions should not be random | runs when you call the object, as in `x(...)` |
@@ -58,10 +58,10 @@ The building blocks of a transformer.
 | [`._split()`](../src/handmade/layers.py#L102) | Cuts the numbers into one part per head | Lets all heads run at the same time | `.forward()` |
 | [`.forward()`](../src/handmade/layers.py#L106) | Runs attention, with an optional mask, second text and cache | One class covers every use in both models | runs when you call the object, as in `x(...)` |
 | [`class FeedForward`](../src/handmade/layers.py#L126) | Two layers with a bend in between | Each token thinks about what it has gathered | `Block.__init__` |
-| [`.__init__()`](../src/handmade/layers.py#L127) | Creates the two layers | The inner one is four times wider | runs when you create one |
-| [`.forward()`](../src/handmade/layers.py#L131) | Runs them | The second half of every block | runs when you call the object, as in `x(...)` |
+| [`.__init__()`](../src/handmade/layers.py#L127) | Creates two layers: one that widens the numbers and one that narrows them again | The inner one is four times wider, which gives the model room to work | runs when you create one |
+| [`.forward()`](../src/handmade/layers.py#L131) | Widens each token's numbers, bends them, and narrows them again | Each token works alone here. Attention is where tokens exchange information | runs when you call the object, as in `x(...)` |
 | [`class Block`](../src/handmade/layers.py#L135) | Attention, then feed-forward, each with a shortcut around it | The unit that is stacked to build a model | `GPT.__init__` in model.py, `Seq2Seq.__init__` in model.py |
-| [`.__init__()`](../src/handmade/layers.py#L138) | Creates the parts | A decoder block also gets a part for reading the encoder | runs when you create one |
+| [`.__init__()`](../src/handmade/layers.py#L138) | Creates the attention, the feed-forward part and the normalisation before each | A decoder block also gets a second attention, for reading the encoder | runs when you create one |
 | [`.forward()`](../src/handmade/layers.py#L146) | Runs the parts and adds the shortcuts | The shortcuts let the signal pass through many layers | runs when you call the object, as in `x(...)` |
 
 ## model.py
@@ -72,16 +72,16 @@ Two complete models.
 |---|---|---|---|
 | [`cross_entropy()`](../src/handmade/model.py#L8) | Measures how surprised the model is by the right answer | The loss for both models | `evaluate` in train.py, `main` in train.py, `main` in train_reverse.py |
 | [`class GPT`](../src/handmade/model.py#L15) | A decoder-only model that writes text | The design behind today's chat models | `main` in plots.py, `main` in train.py |
-| [`.__init__()`](../src/handmade/model.py#L16) | Stacks the blocks | The output layer reuses the embedding table | runs when you create one |
+| [`.__init__()`](../src/handmade/model.py#L16) | Creates the embedding table, a stack of blocks and the output layer | The output layer reuses the embedding table, which saves numbers and often helps | runs when you create one |
 | [`.forward()`](../src/handmade/model.py#L28) | Gives a score to every possible next token | Used for training and for writing | runs when you call the object, as in `x(...)` |
 | [`.new_cache()`](../src/handmade/model.py#L34) | Makes an empty cache for each block | Lets writing skip work that is already done | any code that has one |
 | [`.n_params()`](../src/handmade/model.py#L37) | Counts the numbers the model learns | Reported in the README | any code that has one |
 | [`class Seq2Seq`](../src/handmade/model.py#L41) | An encoder-decoder, as in the original paper | Reads one sequence and writes another | `main` in train_reverse.py |
 | [`.__init__()`](../src/handmade/model.py#L42) | Creates the encoder, the decoder and the position table | Both sides share one embedding table | runs when you create one |
-| [`._embed()`](../src/handmade/model.py#L53) | Looks up the tokens and adds their positions | Used on both sides | `.encode()`, `.decode()` |
-| [`.encode()`](../src/handmade/model.py#L56) | Reads the input | Every token sees all the others | `.forward()` |
+| [`._embed()`](../src/handmade/model.py#L53) | Looks up the tokens and adds a pattern for their positions | Without it, the model could not tell "dog bites man" from "man bites dog" | `.encode()`, `.decode()` |
+| [`.encode()`](../src/handmade/model.py#L56) | Reads the whole input, with every token looking at all the others | The input is complete, so there is no need to hide what comes later | `.forward()` |
 | [`.decode()`](../src/handmade/model.py#L63) | Writes the output, looking at what was read | Each token sees only earlier ones | `.forward()` |
-| [`.forward()`](../src/handmade/model.py#L69) | Encodes, then decodes | Used for training | runs when you call the object, as in `x(...)` |
+| [`.forward()`](../src/handmade/model.py#L69) | Reads the input, then scores every token of the output | Training uses this one call, with the right output already known | runs when you call the object, as in `x(...)` |
 
 ## tokenizer.py
 
@@ -95,9 +95,9 @@ Splits text into pieces with byte-pair encoding.
 | [`.train()`](../src/handmade/tokenizer.py#L23) | Joins the most common pair again and again | Learns useful pieces from the training text | any code that has one |
 | [`._encode_piece()`](../src/handmade/tokenizer.py#L52) | Splits one word and remembers the result | Common words are only worked out once | `.encode()` |
 | [`.encode()`](../src/handmade/tokenizer.py#L63) | Turns text into token numbers | The way into the model | any code that has one |
-| [`.decode()`](../src/handmade/tokenizer.py#L66) | Turns token numbers back into text | The way out | any code that has one |
+| [`.decode()`](../src/handmade/tokenizer.py#L66) | Turns token numbers back into readable text | The model answers in numbers, and people need words | any code that has one |
 | [`.save()`](../src/handmade/tokenizer.py#L69) | Writes the merges to a file | So that training is only needed once | any code that has one |
-| [`.load()`](../src/handmade/tokenizer.py#L74) | Reads them back | Gives exactly the same tokenizer | any code that has one |
+| [`.load()`](../src/handmade/tokenizer.py#L74) | Reads the saved merges and rebuilds the tokenizer | Gives exactly the same splits every time, with no new training | any code that has one |
 | [`_merge()`](../src/handmade/tokenizer.py#L79) | Joins one pair wherever it appears | Used for training and for encoding | `BPETokenizer._encode_piece`, `BPETokenizer.train` |
 
 ## data.py
